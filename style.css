@@ -1,0 +1,388 @@
+
+body {
+    background-color: #0b0b0b;
+    color: #ffffff;
+    font-family: "Courier New", monospace;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 30px;
+}
+
+h1 {
+    color: #e5ed00;
+    font-size: 48px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h2 {
+    color: #e5ed00;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+p {
+    color: #bbbbbb;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+a {
+    color: #e5ed00;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #ffffff;
+    background-color: #333333;
+}
+
+p a {
+    display: block;
+    border: 1px solid #444444;
+    padding: 15px;
+}
+
+iframe {
+    display: block;
+    border: 1px solid #444444;
+    margin-top: 30px;
+    max-width: 100%;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 20px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    display: block;
+    border: 1px solid #444444;
+    padding: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background-color: #111111;
+    margin: 0;
+}
+
+.project-card h3 {
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.project-card:hover {
+    border-color: #e5ed00;
+    transform: translateY(-5px);
+    background-color: #1a1a1a;
+}
+
+@media (max-width: 600px) {
+    .projects {
+        grid-template-columns: 1fr;
+    }
+}
+#foo-animation {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+#foo-animation canvas {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+}
+
+/* TARGET LOCK EFFECT */
+
+.project-card {
+    position: relative;
+    overflow: visible;
+    cursor: crosshair;
+}
+
+.project-card:hover {
+    border-color: transparent;
+    transform: none;
+    background-color: #151500;
+    color: #e5ed00;
+}
+
+/* 四角目标锁定框 */
+
+.project-card::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+    opacity: 0;
+
+    background:
+        linear-gradient(#e5ed00, #e5ed00) left top / 28px 2px,
+        linear-gradient(#e5ed00, #e5ed00) left top / 2px 28px,
+
+        linear-gradient(#e5ed00, #e5ed00) right top / 28px 2px,
+        linear-gradient(#e5ed00, #e5ed00) right top / 2px 28px,
+
+        linear-gradient(#e5ed00, #e5ed00) left bottom / 28px 2px,
+        linear-gradient(#e5ed00, #e5ed00) left bottom / 2px 28px,
+
+        linear-gradient(#e5ed00, #e5ed00) right bottom / 28px 2px,
+        linear-gradient(#e5ed00, #e5ed00) right bottom / 2px 28px;
+
+    background-repeat: no-repeat;
+    z-index: 2;
+}
+
+.project-card:hover::before {
+    opacity: 1;
+    animation: targetLock 0.25s ease-out;
+}
+
+/* 目标锁定文字 */
+
+.project-card::after {
+    content: "[ TARGET LOCKED ]";
+    position: absolute;
+    top: -12px;
+    right: 15px;
+
+    color: #000000;
+    background-color: #e5ed00;
+
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.project-card:hover::after {
+    opacity: 1;
+}
+
+/* 锁定时向内收缩 */
+
+@keyframes targetLock {
+    from {
+        transform: scale(1.08);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 图片扫描效果 */
+
+.project-card:hover img {
+    animation: targetScan 1.5s linear infinite;
+}
+
+@keyframes targetScan {
+    0%, 100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(0.8);
+    }
+}
+
+/* Remove brightness animation */
+
+.project-card:hover img {
+    animation: none;
+}
+
+/* Yellow scanning line */
+
+.project-card {
+    position: relative;
+    overflow: visible;
+}
+
+.project-card h3::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    top: 15px;
+    height: 2px;
+
+    background: #ffff00;
+
+    box-shadow:
+        0 0 8px #ffff00,
+        0 0 20px #ffff00,
+        0 0 35px #ffff00;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.project-card:hover h3::before {
+    opacity: 1;
+    animation: scanning 1.8s linear infinite;
+}
+
+@keyframes scanning {
+    0% {
+        top: 15px;
+    }
+
+    100% {
+        top: calc(100% - 65px);
+    }
+}
+
+/* SYSTEM BOOT SCREEN */
+
+#boot-screen {
+    position: fixed;
+    inset: 0;
+    background: #050505;
+    color: #e5ed00;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+    transition: opacity 0.5s;
+}
+
+#boot-text {
+    font-family: "Courier New", monospace;
+    font-size: clamp(13px, 2vw, 18px);
+    line-height: 2;
+    white-space: pre-wrap;
+    text-shadow: 0 0 10px #e5ed00;
+}
+
+.boot-hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* REAL-TIME MOUSE TRACKING */
+
+#mouse-tracker {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    color: #e5ed00;
+    background-color: #0b0b0b;
+
+    border: 1px solid #e5ed00;
+    padding: 8px 12px;
+
+    z-index: 1000;
+    pointer-events: none;
+}
+
+
+/* ACCESS GRANTED TRANSITION */
+
+#access-screen {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #050505;
+    color: #e5ed00;
+
+    font-family: monospace;
+    font-size: clamp(20px, 4vw, 40px);
+    letter-spacing: 4px;
+
+    text-shadow: 0 0 15px #e5ed00;
+
+    z-index: 99998;
+}
+
+
+/* DIGITAL RAIN BACKGROUND */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+#digital-rain {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    opacity: 0.08;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* CURSOR STYLE */
+
+body {
+    cursor: crosshair;
+}
+
+a {
+    cursor: crosshair;
+}
+
+
+/* MOBILE ADAPTATION */
+
+@media (max-width: 600px) {
+
+    #mouse-tracker {
+        display: none;
+    }
+
+    #digital-rain {
+        opacity: 0.04;
+    }
+
+    #access-screen {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+}
